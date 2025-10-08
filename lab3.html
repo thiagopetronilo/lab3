@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Lab 3: JavaScript Interactivity</title>
+ <style>
+ body { font-family: Arial, sans-serif; background-color: #f3f3f3; padding:
+20px; transition: background-color 0.4s; }
+ h2 { color: #333; border-bottom: 2px solid #ccc; padding-bottom: 5px; }
+ button { margin: 5px; padding: 8px 12px; border: none; background-color:
+#3b82f6; color: white; border-radius: 5px; cursor: pointer; }
+ button:hover { background-color: #2563eb; }
+ input { padding: 6px; margin: 5px; }
+ .color-box { width: 80px; height: 80px; display: inline-block; margin:
+Page 2 of 6
+10px; border-radius: 10px; transition: transform 0.3s; }
+ .red { background-color: red; } .blue { background-color: blue; } .green {
+background-color: green; }
+ .selected { transform: scale(1.2); box-shadow: 0 0 10px black; }
+ #quoteDisplay { font-style: italic; font-size: 1.2em; margin: 10px 0; }
+ .section { background: white; border-radius: 10px; padding: 15px; marginbottom: 25px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+ </style>
+</head>
+<body>
+ <h1>Lab 3: JavaScript Functions, Callbacks & Interactivity</h1>
+ <!-- Sections will be added in the following steps -->
+  <div class="section">
+ <h2> Variables & DOM Basics</h2>
+ <p id="info"></p>
+ <button id="changeInfoBtn">Change Info</button>
+ </div>
+  <script>
+ // VARIABLES & DOM BASICS
+ let name = "Student";
+ let mood = "curious";
+ let year = 2025;
+ const infoPara = document.getElementById("info");
+ infoPara.innerText = `${name} feels ${mood} in ${year}.`;
+ document.getElementById("changeInfoBtn").addEventListener("click", () => {
+ mood = "creative";
+ infoPara.innerText = `${name} feels ${mood} in ${year}.`;
+ });
+ </script>
+</body>
+</html>
