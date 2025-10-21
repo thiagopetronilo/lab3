@@ -25,21 +25,131 @@ background-color: green; }
 <body>
  <h1>Lab 3: JavaScript Functions, Callbacks & Interactivity</h1>
  <!-- Sections will be added in the following steps -->
-  <div class="section">
- <h2> Variables & DOM Basics</h2>
- <p id="info"></p>
- <button id="changeInfoBtn">Change Info</button>
+ <div class="section">
+
+
+<h2> Variables & DOM Basics</h2>
+        <p id="info"></p>
+        <button id="changeInfoBtn">Change Info</button>
+        <button id="changeTextColorBtn">Change text color </button>
+        
+        
+        <h2> Greeting Generator</h2>
+ <input id="nameInput" placeholder="Enter your name" />
+ <button id="greetBtn">Greet Me</button>
+ <p id="greetingOutput"></p>
+
+    <h2> Quote Generator 2.0</h2>
+ <p id="quoteDisplay">Click a button to show a quote!</p>
+ <button id="newQuoteBtn">New Quote</button>
+ <button id="fancyBtn">Fancy Mode</button>
+ </div>
+ <h2> Callback Demonstration</h2>
+ <button id="funBtn">Make it Fun!</button>
+ <button id="shoutBtn">Shout It!</button>
+ <p id="funOutput"></p>
+
+
+    <h2> Selector Challenge</h2>
+ <div class="color-box red" data-color="red"></div>
+ <div class="color-box blue" data-color="blue"></div>
+ <div class="color-box green" data-color="green"></div>
+ <button id="resetBtn">Reset</button>
+
+<h2> Arrow Function Playground</h2>
+ <button id="arrowBtn">Click for Surprise</button>
+ <p id="arrowOutput"></p>
+ <h2> Callback Demonstration</h2>
+ <button id="funBtn">Make it Fun!</button>
+ <button id="shoutBtn">Shout It!</button>
+ <p id="funOutput"></p>
  </div>
   <script>
  // VARIABLES & DOM BASICS
- let name = "Student";
- let mood = "curious";
- let year = 2025;
- const infoPara = document.getElementById("info");
- infoPara.innerText = `${name} feels ${mood} in ${year}.`;
- document.getElementById("changeInfoBtn").addEventListener("click", () => {
- mood = "creative";
- infoPara.innerText = `${name} feels ${mood} in ${year}.`;
+   let name = "Student";
+        let mood = "curious";
+        let year = 2025;
+        const infoPara = document.getElementById("info");
+        infoPara.innerText = `${name} feels ${mood} in ${year}.`;
+        document.getElementById("changeInfoBtn").addEventListener("click", () => {
+        mood = "creative";
+        infoPara.innerText = `${name} feels ${mood} in ${year}.`;
+        });
+        function greet(name) {
+ const hour = new Date().getHours();
+ if (hour < 12) return `Good morning, ${name}!`;
+ else if (hour < 18) return `Good afternoon, ${name}!`;
+ else return `Good evening, ${name}!`;
+ }
+ document.getElementById("greetBtn").addEventListener("click", () => {
+ const inputName = document.getElementById("nameInput").value ||
+"friend";
+ document.getElementById("greetingOutput").innerText = greet(inputName);
+ });
+function displayMessage(callback) {
+ const message = "Learning JavaScript is awesome!";
+ document.getElementById("funOutput").innerText = callback(message);
+ }
+ const addEmojis = text => `✨ ${text} ✨`;
+ const shout = text => text.toUpperCase();
+ document.getElementById("funBtn").addEventListener("click", () =>
+displayMessage(addEmojis));
+ document.getElementById("shoutBtn").addEventListener("click", () =>
+displayMessage(shout));
+ 
+ const quotes = [
+ "Stay curious.",
+ "Code with purpose.",
+ "Every bug teaches you something.",
+ "Dream in logic, create in color."
+ ];
+ function formatQuote(quote, formatter) {
+ return formatter(quote);
+ }
+ const plainFormat = q => q;
+ const fancyFormat = q => `🌈 ${q.toUpperCase()} 🌈`;
+ document.getElementById("newQuoteBtn").addEventListener("click", () => {
+ const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+  document.getElementById("quoteDisplay").innerText =
+formatQuote(randomQuote, plainFormat);
+ });
+ document.getElementById("fancyBtn").addEventListener("click", () => {
+ const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+ document.getElementById("quoteDisplay").innerText =
+formatQuote(randomQuote, fancyFormat);
+ });
+ const boxes = document.querySelectorAll(".color-box");
+ boxes.forEach(box => {
+ box.addEventListener("click", () => {
+ boxes.forEach(b => b.classList.remove("selected"));
+ box.classList.add("selected");
+ const color = box.dataset.color;
+ document.body.style.backgroundColor = color;
+ });
+ });
+ const resetBtn = document.querySelector("#resetBtn"); // you could also
+use getElementById('resetBtn')
+ resetBtn.addEventListener("click", () => {
+ boxes.forEach(b => b.classList.remove("selected"));
+ document.body.style.backgroundColor = "white";
+ });
+
+ function greet(name) {
+ const hour = new Date().getHours();
+ if (hour < 12) return `Good morning, ${name}!`;
+ else if (hour < 18) return `Good afternoon, ${name}!`;
+ else return `Good evening, ${name}!`;
+ }
+ document.getElementById("greetBtn").addEventListener("click", () => {
+ const inputName = document.getElementById("nameInput").value ||
+"friend";
+ document.getElementById("greetingOutput").innerText = greet(inputName);
+ });
+document.getElementById("arrowBtn").addEventListener("click", () => {
+ const emojis = ["🎉", "🌈", "🚀", "🌟"];
+ const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+ document.getElementById("arrowOutput").innerText = `Here’s your emoji:
+${randomEmoji}`;
  });
  </script>
 </body>
